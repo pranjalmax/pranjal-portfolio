@@ -339,7 +339,7 @@ const ContactSection: React.FC = () => {
 
                 <div className="mt-2">
                   <MagneticButton
-                    href={`${import.meta.env.BASE_URL}Pranjal_Srivastava_Resume.pdf`}
+                    href={`${import.meta.env.BASE_URL}Pranjal_Srivastava_Resume_Final.pdf`}
                     target="_blank"
                     rel="noopener"
                     className="

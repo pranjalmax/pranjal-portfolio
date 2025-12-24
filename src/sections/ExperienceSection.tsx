@@ -3,29 +3,60 @@
 function ExperienceSection() {
   const roles = [
     {
+      company: "Revive Software Systems Inc.",
+      title: "Software Engineer",
+      period: "Feb 2025 – Present",
+      focus:
+        "GenAI enterprise platform (NINO360), AI integration, Python/JSON, AWS infrastructure, and DevOps automation.",
+      highlights: [
+        "Developed core components of NINO360 (GenAI platform) and integrated AI modules across CRM, HR, and Finance using Python.",
+        "Built AI-driven automation that reduced operational errors by ~60% by removing manual data entry and enforcing validation rules.",
+        "Architected AWS infrastructure (EC2, S3, DynamoDB, Lambda) for high availability and multi-environment deployments.",
+        "Implemented CI/CD with Jenkins to cut deployment cycles by ~40% and ensure predictable releases.",
+        "Automated provisioning with Ansible and CloudFormation, reducing manual setup time by ~70%.",
+        "Containerized services with Docker/Kubernetes to improve scalability and resource utilization.",
+        "Set up monitoring (CloudWatch, Nagios) to sustain ~99.9% uptime and enable fast incident response."
+      ]
+    },
+    {
+      company: "Metahorizon",
+      title: "Software Developer",
+      period: "Feb 2024 – Feb 2025",
+      focus:
+        "React/Spring Boot full-stack development, microservices migration, and performance optimization.",
+      highlights: [
+        "Built 10+ reusable React components, reducing front-end build time by ~20% via shared patterns.",
+        "Optimized Java/Spring Boot APIs, cutting server response time by ~15% and improving reliability.",
+        "Integrated React frontend with Spring Boot APIs for platforms supporting 5,000+ monthly users.",
+        "Reduced production bugs by ~25% by adding unit tests (JUnit, Mockito) and tightening review standards.",
+        "Helped migrate legacy services to microservices, reducing deployment downtime by ~30%.",
+        "Implemented Redux state management, lowering data-loading mismatches by ~40% in complex views."
+      ]
+    },
+    {
       company: "Tinker Tech Logix",
       title: "Software Developer",
-      period: "Apr 2024 – Nov 2025",
+      period: "Nov 2022 – Dec 2023",
       focus:
-        "Full-stack engineer on internal & client-facing apps: React/TypeScript, Node APIs, SQL, and CI/CD.",
+        "ERP web modules, internal tools, API design (Swagger/OpenAPI), and workflow stabilization.",
       highlights: [
-        "Owned end-to-end delivery for web apps and APIs used daily by operations and client teams — from UX and data models to deployment and monitoring.",
-        "Built assistants and smart search flows over internal docs and SOPs, cutting repetitive back-and-forth and lifting first-touch resolution accuracy by ~20%.",
-        "Hardened REST APIs with clear contracts, auth, logging, and basic tracing; incident triage time on those surfaces dropped by roughly 30%.",
-        "Optimized SQL queries, indexing, and caching paths on key views, reducing p95 latency by ~30–35% without inflating infra costs.",
-        "Standardized releases with Docker + CI/CD pipelines and practical runbooks / rollback steps, lowering change failure rate and MTTR by an estimated 15–20%."
+        "Built ERP web modules using Spring Boot and Swagger, translating requirements into maintainable features.",
+        "Implemented REST endpoints and validation patterns to stabilize workflows and reduce user failures.",
+        "Refined UI flows for forms and approvals, improving usability and reducing back-and-forth.",
+        "Added documentation (API usage, setup) to accelerate team ramp-up and support smoother releases.",
+        "Applied Git-based workflows and testing to reduce regressions during iterations."
       ]
     },
     {
       company: "ECS",
-      title: "Cloud Server & Data Management Intern",
+      title: "Intern, Cloud Server & Data Management",
       period: "May 2019 – Aug 2019",
       focus:
-        "Supported cloud infrastructure, backup/restore workflows, and monitoring for hosted systems.",
+        "Cloud infra support, backup/restore workflows, monitoring, and data migration.",
       highlights: [
-        "Helped maintain and document backup, recovery, and access-control procedures for production databases and file stores.",
-        "Assisted with migrations and health checks for cloud-hosted workloads, reducing manual maintenance effort on recurring tasks.",
-        "Improved visibility by contributing to basic dashboards and alerts so issues surfaced earlier instead of being found by end users."
+        "Assisted in setting up cloud servers, daily backups, and monitoring alerts (cron), ensuring stable uptime.",
+        "Supported data migration tasks and documented handling practices to improve clarity and consistency.",
+        "Validated data consistency after migration and improved folder/permission structures."
       ]
     }
   ];
