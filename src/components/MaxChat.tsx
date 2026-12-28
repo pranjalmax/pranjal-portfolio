@@ -9,6 +9,9 @@ interface MaxChatProps {
   onClose: () => void;
 }
 
+// Keep sending disabled until the separate backend is repaired and tested.
+const CHAT_AVAILABLE = false;
+
 // Configure MAX API endpoint
 const API_URL =
   import.meta.env.VITE_MAX_API_URL ||
@@ -38,7 +41,7 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
     {
       from: "max",
       text:
-        "Hey, I'm MAX — tuned only on Pranjal's projects, skills, and experience. Ask me what to look at for your role.",
+        "MAX covers Pranjal's portfolio projects, skills and experience.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -49,7 +52,7 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
 
   const handleSend = async () => {
     const trimmed = input.trim();
-    if (!trimmed || sending) return;
+    if (!CHAT_AVAILABLE || !trimmed || sending) return;
 
     const userMessage: MaxMessage = { from: "user", text: trimmed };
 
@@ -101,14 +104,14 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
       }
     } catch {
       setApiError(
-        "Network / CORS issue hitting pranjal-chat-api. Once deployed correctly, MAX will answer from your live backend."
+        "MAX is unavailable. Please use the contact section."
       );
       setMessages((prev) => [
         ...prev,
         {
           from: "max",
           text:
-            "Looks like the API isn't reachable from here. On the deployed site, I'll answer based only on Pranjal's real data.",
+            "I couldn't reach the chat service.",
         },
       ]);
     } finally {
@@ -127,7 +130,7 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
     <div
       className="
         fixed bottom-20 right-5 z-[60]
-        w-[360px] sm:w-[400px] lg:w-[430px]   /* bigger width */
+        w-[360px] max-w-[calc(100vw-40px)] sm:w-[400px] lg:w-[430px]   /* bigger width */
         max-h-[72vh]                          /* taller panel */
         rounded-2xl border border-sky-500/40
         bg-[#020817]/98 backdrop-blur
@@ -146,11 +149,12 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
               MAX — Portfolio Copilot
             </div>
             <div className="text-[10px] text-slate-500">
-              Answers only about Pranjal.
+              {CHAT_AVAILABLE ? "Portfolio questions" : "Chat offline"}
             </div>
           </div>
         </div>
         <button
+          aria-label="Close MAX"
           onClick={onClose}
           className="text-slate-500 hover:text-sky-400 text-[14px] leading-none"
         >
@@ -158,86 +162,97 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
         </button>
       </div>
 
-      {/* Messages */}
-      <div
-        className="
-          px-4 py-3 space-y-1.5
-          overflow-y-auto
-          flex-1
-          custom-scroll
-        "
-      >
-        {messages.map((m, i) => (
+      {!CHAT_AVAILABLE ? (
+        <p role="status" className="px-4 py-4 text-sm text-slate-200">
+          MAX is currently unavailable. You can reach me by{" "}
+          <a href="#contact" onClick={onClose} className="text-sky-300 underline">
+            email or LinkedIn
+          </a>.
+        </p>
+      ) : (
+        <>
+          {/* Messages */}
           <div
-            key={i}
-            className={`text-[11px] leading-snug ${
-              m.from === "user"
-                ? "text-right"
-                : "text-left text-sky-100"
-            }`}
+            className="
+              px-4 py-3 space-y-1.5
+              overflow-y-auto
+              flex-1
+              custom-scroll
+            "
           >
-            <div
-              className={`
-                inline-block px-3 py-1.5 rounded-xl
-                ${
+            {messages.map((m, i) => (
+              <div
+                key={i}
+                className={`text-[11px] leading-snug ${
                   m.from === "user"
-                    ? "bg-sky-500/15 text-sky-100 border border-sky-500/40"
-                    : "bg-slate-900/80 text-slate-100 border border-slate-700/70"
+                    ? "text-right"
+                    : "text-left text-sky-100"
+                }`}
+              >
+                <div
+                  className={`
+                    inline-block px-3 py-1.5 rounded-xl
+                    ${
+                      m.from === "user"
+                        ? "bg-sky-500/15 text-sky-100 border border-sky-500/40"
+                        : "bg-slate-900/80 text-slate-100 border border-slate-700/70"
+                    }
+                    max-w-[85%]
+                  `}
+                >
+                  {/* ⬇️ NEW: paragraph-aware rendering */}
+                  <BubbleText text={m.text} />
+                </div>
+              </div>
+            ))}
+
+            {sending && (
+              <div className="text-[9px] text-sky-400 mt-1">
+                MAX is thinking…
+              </div>
+            )}
+
+            {apiError && (
+              <div className="text-[9px] text-amber-400/90 mt-2">
+                {apiError}
+              </div>
+            )}
+          </div>
+
+          {/* Input */}
+          <div className="px-3 py-3 border-t border-slate-800/80 flex items-center gap-2">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Ask which projects match your role…"
+              className="
+                flex-1 bg-slate-950/20 rounded-lg px-3 py-2
+                outline-none
+                text-[11px] text-slate-100
+                placeholder:text-slate-600
+                border border-slate-800/60 focus:border-sky-500/70
+              "
+            />
+            <button
+              onClick={handleSend}
+              disabled={sending || !input.trim()}
+              className={`
+                px-3 py-1.5 rounded-lg
+                text-[10px] font-medium
+                ${
+                  sending || !input.trim()
+                    ? "bg-slate-700/70 text-slate-500 cursor-not-allowed"
+                    : "bg-sky-500/90 text-slate-950 hover:bg-sky-400 transition"
                 }
-                max-w-[85%]
               `}
             >
-              {/* ⬇️ NEW: paragraph-aware rendering */}
-              <BubbleText text={m.text} />
-            </div>
+              Send
+            </button>
           </div>
-        ))}
-
-        {sending && (
-          <div className="text-[9px] text-sky-400 mt-1">
-            MAX is thinking…
-          </div>
-        )}
-
-        {apiError && (
-          <div className="text-[9px] text-amber-400/90 mt-2">
-            {apiError}
-          </div>
-        )}
-      </div>
-
-      {/* Input */}
-      <div className="px-3 py-3 border-t border-slate-800/80 flex items-center gap-2">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Ask which projects match your role…"
-          className="
-            flex-1 bg-slate-950/20 rounded-lg px-3 py-2
-            outline-none
-            text-[11px] text-slate-100
-            placeholder:text-slate-600
-            border border-slate-800/60 focus:border-sky-500/70
-          "
-        />
-        <button
-          onClick={handleSend}
-          disabled={sending || !input.trim()}
-          className={`
-            px-3 py-1.5 rounded-lg
-            text-[10px] font-medium
-            ${
-              sending || !input.trim()
-                ? "bg-slate-700/70 text-slate-500 cursor-not-allowed"
-                : "bg-sky-500/90 text-slate-950 hover:bg-sky-400 transition"
-            }
-          `}
-        >
-          Send
-        </button>
-      </div>
+        </>
+      )}
     </div>
   );
 }

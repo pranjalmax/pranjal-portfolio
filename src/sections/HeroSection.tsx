@@ -96,7 +96,7 @@ const HeroSection = () => {
           <ScrollReveal delay={0.8}>
             <p className="mt-2 text-[8px] text-slate-500">
               Scroll — newest AI work first, then apps, foundations &amp;
-              experience. MAX in the corner can walk you through.
+              experience.
             </p>
           </ScrollReveal>
         </div>
@@ -188,7 +188,7 @@ const HeroSection = () => {
 
                 {/* Bottom mini-CTA */}
                 <div className="mt-1.5 flex items-center justify-between gap-2 text-[7px] text-sky-300/95">
-                  <span>Scroll ↓ or ask MAX for a quick tour.</span>
+                  <span>Scroll ↓ to explore the AI Lab.</span>
                   <span className="px-2 py-0.5 rounded-full bg-black/80 border border-sky-500/60">
                     AI inside
                   </span>

@@ -488,11 +488,11 @@ const PlaygroundSection: React.FC = () => {
             <ScrollReveal delay={0.3} width="100%">
               <div className="h-full rounded-2xl border border-slate-800/80 bg-slate-950/60 p-4 flex flex-col gap-2 shadow-[0_16px_40px_rgba(15,23,42,0.6)]">
                 <div className="text-[10px] uppercase tracking-[0.16em] text-cyan-400 font-semibold">
-                  Ask MAX Faster
+                  Project questions
                 </div>
                 <div className="flex-1 flex flex-col justify-center gap-2">
                   <p className="text-[10px] text-slate-400 mb-1">
-                    Shortcuts for the hiring chat.
+                    Copy a question for your email.
                   </p>
                   {prompts.slice(0, 3).map((p) => (
                     <MagneticButton

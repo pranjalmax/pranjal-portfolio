@@ -102,15 +102,15 @@ const AiLabSection = ({
       )}
 
       {showMaxCTA && (
-        <MagneticButton
-          className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/70 text-emerald-300 hover:bg-emerald-500/25 hover:border-emerald-300 transition text-[9px]"
+        <button type="button"
+          className="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/70 text-sky-300 hover:bg-sky-500/25 hover:border-sky-300 transition text-[9px]"
           onClick={(e) => {
-            e?.stopPropagation();
+            e.stopPropagation();
             onOpenMax();
           }}
         >
-          Talk to MAX now
-        </MagneticButton>
+          MAX status
+        </button>
       )}
     </div>
   );
@@ -493,8 +493,8 @@ const AiLabSection = ({
             onClick={() => onToggleAi("max")}
           >
             <div className="flex items-center gap-2 text-[9px] text-emerald-400 uppercase tracking-[0.16em]">
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
-              Portfolio Copilot
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-amber-400" />
+              Chat offline
             </div>
 
             <h3 className="text-sm font-semibold text-slate-50">
@@ -508,8 +508,8 @@ const AiLabSection = ({
             />
 
             <p className="text-[10px] text-slate-300 leading-relaxed">
-              An embedded assistant that knows my stack, projects, and story. MAX
-              responds like I would in a recruiter call — but instantly, 24/7.
+              I built MAX to answer questions about my projects and experience.
+              Chat is currently offline.
             </p>
 
             {expandedAi === "max" && (
@@ -523,7 +523,7 @@ const AiLabSection = ({
                     • Built as a reusable pattern for &quot;copilot for X&quot; experiences.
                   </li>
                   <li>
-                    • Uses guardrails to avoid answering outside scope or making things up.
+                    • Designed guardrails to keep answers grounded in portfolio content.
                   </li>
                 </ul>
                 {renderActions("max", true)}

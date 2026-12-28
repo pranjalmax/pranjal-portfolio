@@ -40,11 +40,11 @@ const ContactSection: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4">
         <ScrollReveal>
           <h2 className="text-2xl md:text-3xl font-semibold text-slate-50 mb-2">
-            Contact &amp; MAX
+            Contact
           </h2>
           <p className="text-[12px] md:text-[13px] text-slate-400 mb-6 max-w-2xl">
             I’m looking for roles in India and international teams that hire
-            remotely in India. Reach me by email or LinkedIn, or ask MAX about my work.
+            remotely in India. Reach me by email or LinkedIn.
           </p>
         </ScrollReveal>
 
@@ -288,8 +288,7 @@ const ContactSection: React.FC = () => {
             <ScrollReveal delay={0.8}>
               <p className="mt-1.5 text-[8.5px] text-slate-500">
                 I usually respond quickest to concise emails and LinkedIn notes
-                that include context, timeline, and how I can help. MAX can help
-                you draft one.
+                that include context, timeline, and how I can help.
               </p>
             </ScrollReveal>
           </div>
