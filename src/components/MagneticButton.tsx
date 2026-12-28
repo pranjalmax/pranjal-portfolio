@@ -1,35 +1,24 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
 
-interface MagneticButtonProps extends HTMLMotionProps<"div"> {
+type MagneticButtonProps = {
     children: React.ReactNode;
-    className?: string;
-    innerClassName?: string; // New prop for inner wrapper styling
-    onClick?: (e?: React.MouseEvent) => void;
-    href?: string;
-    target?: string;
-    rel?: string;
-}
+    innerClassName?: string;
+} & (
+    | (HTMLMotionProps<"a"> & { href: string })
+    | (HTMLMotionProps<"div"> & { href?: never })
+);
 
 const MagneticButton = (props: MagneticButtonProps) => {
-    const {
-        children,
-        className = "",
-        innerClassName = "",
-        onClick,
-        href,
-        target,
-        rel,
-        ...rest
-    } = props;
+    const { children, className = "", innerClassName = "", ...rest } = props;
 
-    const ref = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState({ x: 0, y: 0 });
 
     const handleMouse = (e: React.MouseEvent) => {
         const { clientX, clientY } = e;
-        const { height, width, left, top } = ref.current!.getBoundingClientRect();
+        const { height, width, left, top } =
+            e.currentTarget.getBoundingClientRect();
         const middleX = clientX - (left + width / 2);
         const middleY = clientY - (top + height / 2);
         setPosition({ x: middleX * 0.15, y: middleY * 0.15 });
@@ -44,25 +33,26 @@ const MagneticButton = (props: MagneticButtonProps) => {
             className={innerClassName} // Apply innerClassName here
             style={{ position: "relative" }}
             animate={{ x: position.x, y: position.y }}
-            transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+            transition={{
+                type: "spring",
+                stiffness: 150,
+                damping: 15,
+                mass: 0.1,
+            }}
         >
             {children}
         </motion.div>
     );
 
-    if (href) {
+    if (rest.href !== undefined) {
         return (
             <motion.a
-                ref={ref as any}
-                href={href}
-                target={target}
-                rel={rel}
                 className={className}
                 onMouseMove={handleMouse}
                 onMouseLeave={reset}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                {...(rest as any)}
+                {...rest}
             >
                 {content}
             </motion.a>
@@ -71,11 +61,9 @@ const MagneticButton = (props: MagneticButtonProps) => {
 
     return (
         <motion.div
-            ref={ref}
             className={className}
             onMouseMove={handleMouse}
             onMouseLeave={reset}
-            onClick={onClick}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             style={{ cursor: "pointer" }}

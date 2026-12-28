@@ -125,20 +125,32 @@ const SystemHealthVisualizer: React.FC<{
 };
 
 // 3. Vector Search Visualizer (New)
-const VectorSearchVisualizer: React.FC<{ query: string }> = ({ query }) => {
-  // Mock Knowledge Base
-  const nodes = [
-    { id: 1, label: "Pricing DB", trigger: /price|cost|money|cheap|expensive|bill|pay/i },
-    { id: 2, label: "Tech Stack", trigger: /react|node|db|sql|stack|tech|code|dev|js|ts|front|back|api|cloud/i },
-    { id: 3, label: "Experience", trigger: /work|job|role|year|time|career|build|history|lead|senior/i },
-  ];
+const vectorNodes = [
+  {
+    id: 1,
+    label: "Pricing DB",
+    trigger: /price|cost|money|cheap|expensive|bill|pay/i,
+  },
+  {
+    id: 2,
+    label: "Tech Stack",
+    trigger:
+      /react|node|db|sql|stack|tech|code|dev|js|ts|front|back|api|cloud/i,
+  },
+  {
+    id: 3,
+    label: "Experience",
+    trigger: /work|job|role|year|time|career|build|history|lead|senior/i,
+  },
+];
 
+const VectorSearchVisualizer: React.FC<{ query: string }> = ({ query }) => {
   const [activeNode, setActiveNode] = useState<number | null>(null);
   const [similarity, setSimilarity] = useState(0);
 
   useEffect(() => {
     // Simple "semantic search" simulation
-    const match = nodes.find(n => n.trigger.test(query));
+    const match = vectorNodes.find(n => n.trigger.test(query));
     if (match && query.length > 1) {
       setActiveNode(match.id);
       setSimilarity(0.85 + Math.random() * 0.14); // 0.85 - 0.99
@@ -159,7 +171,7 @@ const VectorSearchVisualizer: React.FC<{ query: string }> = ({ query }) => {
       <div className="absolute h-full w-[2px] bg-sky-500/50 shadow-[0_0_15px_rgba(56,189,248,0.8)] left-0 animate-[scan_3s_linear_infinite] z-0 blur-[1px]" />
 
       {/* Nodes */}
-      {nodes.map((node) => {
+      {vectorNodes.map((node) => {
         const isActive = activeNode === node.id;
         return (
           <div key={node.id} className={`z-10 flex flex-col items-center gap-2 transition-all duration-500 ${isActive ? 'scale-110' : 'opacity-60 scale-90'}`}>

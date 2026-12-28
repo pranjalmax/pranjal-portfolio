@@ -99,7 +99,7 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
           "I couldn't parse a response, but you can explore the AI Lab and sections above while this is checked.";
         setMessages((prev) => [...prev, { from: "max", text: answer }]);
       }
-    } catch (err) {
+    } catch {
       setApiError(
         "Network / CORS issue hitting pranjal-chat-api. Once deployed correctly, MAX will answer from your live backend."
       );
