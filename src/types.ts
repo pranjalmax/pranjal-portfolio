@@ -1,6 +1,7 @@
 // src/types.ts
 
 export type AiProjectKey =
+  | "intentbench"
   | "hallucination-guard"
   | "private-doc-chat"
   | "vanessa"

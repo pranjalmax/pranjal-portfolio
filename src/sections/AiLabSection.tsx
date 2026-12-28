@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { AiProjectKey } from "../types";
 import ScrollReveal from "../components/ScrollReveal";
 import MagneticButton from "../components/MagneticButton";
+import IntentBenchCard from "../components/IntentBenchCard";
 
 import guardAi from "../assets/guard_ai.png";
 import privateAi from "../assets/private_ai.png";
@@ -28,6 +29,7 @@ type AiLabSectionProps = {
 
 // Update these URLs to your actual repos if needed.
 const GITHUB_LINKS: Record<AiProjectKey, string> = {
+  intentbench: "https://github.com/pranjalmax/IntentBench",
   "hallucination-guard":
     "https://github.com/pranjalmax/hallucination-guard",
   "private-doc-chat":
@@ -146,6 +148,14 @@ const AiLabSection = ({
       </ScrollReveal>
 
       <div className="grid md:grid-cols-2 gap-4">
+        <ScrollReveal width="100%" className="md:col-span-2">
+          <IntentBenchCard
+            expanded={expandedAi === "intentbench"}
+            onToggle={() => onToggleAi("intentbench")}
+            repository={GITHUB_LINKS.intentbench}
+          />
+        </ScrollReveal>
+
         {/* Hallucination Guard */}
         <ScrollReveal delay={0.1} width="100%">
           <article
