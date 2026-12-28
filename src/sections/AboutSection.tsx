@@ -102,8 +102,7 @@ const AboutSection: React.FC = () => {
               <div className="mt-4 space-y-2 text-slate-400 text-[13px]">
                 <p className="font-semibold text-slate-200">Outside of work</p>
                 <p>
-                  When I’m not debugging a pipeline, I’m probably watching football{" "}
-                  <span className="text-slate-500">(or soccer, as we call it here in the US)</span>. I’ve
+                  When I’m not debugging a pipeline, I’m probably watching football. I’ve
                   followed{" "}
                   <span className="text-sky-400 font-semibold">Real&nbsp;Madrid</span> obsessively since
                   I was nine — jerseys, flags, late-night Champions League games, the whole thing.

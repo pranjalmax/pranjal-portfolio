@@ -4,14 +4,14 @@
 **Client:** React + TypeScript + Tailwind (GitHub Pages)  
 **API:** Vercel Serverless Function calling Groq (separate repo: `pranjal-chat-api`)
 
-A production-style portfolio that answers recruiter questions in real time. The site showcases work in an **AI Lab** with expandable details and embeds **MAX**, a scoped on-page assistant that only answers about the public skills, projects, and experience in this portfolio. The backend includes rate limiting, CORS allowlist, input filtering, and model fallbacks.
+**MAX chat is currently offline.** The portfolio and AI Lab are available to browse. The frontend displays a status panel with a contact link and sends no chat requests. The API documentation below describes the intended integration.
 
 ---
 
 ## Why this project matters
 
 - **Fast hiring signal:** Clear, skimmable project tiles with images and one-line value statements.
-- **Scoped AI, not a generic chatbot:** MAX answers strictly about portfolio content and redirects non-scope queries.
+- **Scoped assistant design:** MAX was designed for questions about portfolio projects, skills and experience.
 - **Production hygiene:** Serverless backend with guardrails and graceful degradation; accessible, responsive front-end.
 
 ---
@@ -24,7 +24,7 @@ A production-style portfolio that answers recruiter questions in real time. The 
     - **Ops Copilot:** Autonomous IT Support Agent.
 - **MAX (Portfolio Copilot):**
     - **Visuals:** Floating 3D "living" orb with pulsating energy and dynamic lighting.
-    - **Memory:** Updated with detailed knowledge of all new projects and a refined, recruiter-friendly persona.
+    - **Scope:** Public portfolio content and project notes.
     - **Backend:** Serverless API with token-bucket rate limiting, CORS allowlist, and model fallbacks.
 - **Design & UX:**
     - **Glassmorphism:** Modern, frosted-glass aesthetic for cards and UI elements.

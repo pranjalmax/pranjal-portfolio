@@ -40,12 +40,11 @@ const ContactSection: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4">
         <ScrollReveal>
           <h2 className="text-2xl md:text-3xl font-semibold text-slate-50 mb-2">
-            Contact &amp; MAX
+            Contact
           </h2>
           <p className="text-[12px] md:text-[13px] text-slate-400 mb-6 max-w-2xl">
-            Best ways to reach me for AI / LLM / full-stack roles, collaborations,
-            or interesting problems. MAX (bottom-right) is live if you&apos;d like
-            a guided tour of my work before you email.
+            I’m looking for roles in India and international teams that hire
+            remotely in India. Reach me by email or LinkedIn.
           </p>
         </ScrollReveal>
 
@@ -166,11 +165,11 @@ const ContactSection: React.FC = () => {
               </div>
             </ScrollReveal>
 
-            {/* Address */}
+            {/* Location */}
             <ScrollReveal delay={0.4}>
               <div>
                 <div className="text-[8px] uppercase tracking-[0.16em] text-slate-500">
-                  Address
+                  Location
                 </div>
                 <div className="mt-[2px] flex items-center text-[11px] text-slate-200">
                   {/* location icon */}
@@ -181,19 +180,7 @@ const ContactSection: React.FC = () => {
                   >
                     <path d="M12 2a7 7 0 0 0-7 7c0 4.1 5.2 10.1 6.4 11.4.3.3.9.3 1.2 0C13.8 19.1 19 13.1 19 9a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
                   </svg>
-                  <span className="leading-snug">
-                    1802 Ennis Joslin Rd, Apt 633, Corpus Christi, Nueces County,
-                    Texas, 78412
-                  </span>
-                  <CopyBadge
-                    fieldKey="address"
-                    onClick={() =>
-                      handleCopy(
-                        "address",
-                        "1802 Ennis Joslin Rd, Apt 633, Corpus Christi, Nueces County, Texas, 78412"
-                      )
-                    }
-                  />
+                  <span className="leading-snug">Lucknow, India</span>
                 </div>
               </div>
             </ScrollReveal>
@@ -227,37 +214,8 @@ const ContactSection: React.FC = () => {
               </div>
             </ScrollReveal>
 
-            {/* Mobile */}
-            <ScrollReveal delay={0.6}>
-              <div>
-                <div className="text-[8px] uppercase tracking-[0.16em] text-slate-500">
-                  Mobile
-                </div>
-                <div className="mt-[2px] flex items-center text-[11px] text-slate-200">
-                  {/* phone icon */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    className="w-3.5 h-3.5 text-sky-400 fill-current mr-1.5"
-                  >
-                    <path d="M6.6 2h2.3c.5 0 .9.4 1 .9l.5 3.3c.1.5-.1 1-.5 1.3L8.7 8.7a9.8 9.8 0 0 0 6.6 6.6l1.2-1.2c.3-.4.8-.6 1.3-.5l3.3.5c.5.1.9.5.9 1v2.3c0 .6-.5 1.1-1.1 1.1A17.9 17.9 0 0 1 3 3.1C3 2.5 3.5 2 4.1 2Z" />
-                  </svg>
-                  <a
-                    href="tel:+13463752373"
-                    className="text-slate-200 hover:text-sky-300"
-                  >
-                    +1 (346) 375-2373
-                  </a>
-                  <CopyBadge
-                    fieldKey="mobile"
-                    onClick={() => handleCopy("mobile", "+1 (346) 375-2373")}
-                  />
-                </div>
-              </div>
-            </ScrollReveal>
-
             {/* LinkedIn */}
-            <ScrollReveal delay={0.7}>
+            <ScrollReveal delay={0.6}>
               <div>
                 <div className="text-[8px] uppercase tracking-[0.16em] text-slate-500">
                   LinkedIn
@@ -294,7 +252,7 @@ const ContactSection: React.FC = () => {
             </ScrollReveal>
 
             {/* Instagram */}
-            <ScrollReveal delay={0.8}>
+            <ScrollReveal delay={0.7}>
               <div>
                 <div className="text-[8px] uppercase tracking-[0.16em] text-slate-500">
                   Instagram
@@ -327,63 +285,10 @@ const ContactSection: React.FC = () => {
               </div>
             </ScrollReveal>
 
-            {/* === Resumes (PDF) === */}
-            <ScrollReveal delay={0.9}>
-              <div className="mt-2 rounded-2xl border border-slate-800/80 bg-slate-950/40 p-3 md:p-4 shadow-[0_18px_45px_rgba(15,23,42,0.70)]">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs md:text-sm font-semibold text-slate-200">
-                    Resumes
-                  </h3>
-                  <span className="text-[10px] text-slate-500">PDF</span>
-                </div>
-
-                <div className="mt-2">
-                  <MagneticButton
-                    href={`${import.meta.env.BASE_URL}Pranjal_Srivastava_Resume_Final.pdf`}
-                    target="_blank"
-                    rel="noopener"
-                    className="
-                      block w-full rounded-xl border border-slate-800/70
-                      bg-black/40 hover:bg-black/70
-                      text-xs text-slate-200
-                      px-4 py-3 transition
-                    "
-                    innerClassName="group flex items-center justify-between gap-2"
-                  >
-                    <span className="inline-flex items-center gap-2 font-medium">
-                      {/* tiny PDF icon */}
-                      <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        className="w-4 h-4 fill-current text-sky-400"
-                      >
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 7V3.5L19.5 9H15Z" />
-                      </svg>
-                      Download Resume
-                    </span>
-                    <span
-                      className="
-                        text-[10px] px-2.5 py-1 rounded-full
-                        border border-sky-500/40 text-sky-300
-                        bg-sky-500/10 group-hover:bg-sky-500/20
-                      "
-                    >
-                      Open PDF
-                    </span>
-                  </MagneticButton>
-                </div>
-
-                <p className="mt-2 text-[9px] text-slate-500">
-                  Opens in a new tab.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={1.0}>
+            <ScrollReveal delay={0.8}>
               <p className="mt-1.5 text-[8.5px] text-slate-500">
                 I usually respond quickest to concise emails and LinkedIn notes
-                that include context, timeline, and how I can help. MAX can help
-                you draft one.
+                that include context, timeline, and how I can help.
               </p>
             </ScrollReveal>
           </div>

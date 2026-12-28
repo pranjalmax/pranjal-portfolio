@@ -97,7 +97,7 @@ const BuildStackSection = ({
                   losing data quality or extensibility for workflows.
                 </p>
                 <p className="text-sky-400/80">
-                  Ask MAX: &quot;Walk me through the Dog Adoption Portal
+                  Discussion topic: &quot;Walk me through the Dog Adoption Portal
                   architecture.&quot;
                 </p>
               </div>
@@ -159,7 +159,7 @@ const BuildStackSection = ({
                   maintainable configuration on a platform teams already use.
                 </p>
                 <p className="text-sky-400/80">
-                  Ask MAX: &quot;How does the Helpdesk routing logic work?&quot;
+                  Discussion topic: &quot;How does the Helpdesk routing logic work?&quot;
                 </p>
               </div>
             )}

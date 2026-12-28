@@ -13,7 +13,7 @@ const HeroSection = () => {
           <ScrollReveal delay={0.1}>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-sky-500/40 shadow-[0_0_26px_rgba(56,189,248,0.25)] w-fit text-[9px] md:text-[10px] text-sky-300">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
-              OPEN TO AI / LLM / FULL-STACK ROLES — HIRE FAST
+              OPEN TO ROLES IN INDIA • REMOTE FROM INDIA
             </div>
           </ScrollReveal>
 
@@ -96,7 +96,7 @@ const HeroSection = () => {
           <ScrollReveal delay={0.8}>
             <p className="mt-2 text-[8px] text-slate-500">
               Scroll — newest AI work first, then apps, foundations &amp;
-              experience. MAX in the corner can walk you through.
+              experience.
             </p>
           </ScrollReveal>
         </div>
@@ -166,7 +166,7 @@ const HeroSection = () => {
                     AI / LLM / Full-Stack Engineer
                   </div>
                   <div className="text-[7px] text-slate-400">
-                    Corpus Christi, TX • Open to US roles
+                    Lucknow, India
                   </div>
                 </div>
 
@@ -188,7 +188,7 @@ const HeroSection = () => {
 
                 {/* Bottom mini-CTA */}
                 <div className="mt-1.5 flex items-center justify-between gap-2 text-[7px] text-sky-300/95">
-                  <span>Scroll ↓ or ask MAX for a quick tour.</span>
+                  <span>Scroll ↓ to explore the AI Lab.</span>
                   <span className="px-2 py-0.5 rounded-full bg-black/80 border border-sky-500/60">
                     AI inside
                   </span>

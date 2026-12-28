@@ -28,7 +28,6 @@ function App() {
     useState<FoundationKey | null>(null);
 
   const [activeSection, setActiveSection] = useState<SectionId>("hero");
-  const [pingedMAX, setPingedMAX] = useState(false);
   const [isMaxOpen, setIsMaxOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -233,10 +232,7 @@ function App() {
         <AiLabSection
           expandedAi={expandedAi}
           onToggleAi={toggleAi}
-          onOpenMax={() => {
-            setPingedMAX(true);
-            setIsMaxOpen(true);
-          }}
+          onOpenMax={() => setIsMaxOpen(true)}
         />
 
 
@@ -249,20 +245,11 @@ function App() {
               story later.
             </span>
             <button
-              onClick={() => {
-                setPingedMAX(true);
-                setIsMaxOpen(true);
-              }}
+              onClick={() => setIsMaxOpen(true)}
               className="ml-auto px-2 py-1 rounded-full border border-sky-500/60 text-sky-300 hover:bg-sky-500/10 transition text-[9px]"
             >
-              Ping MAX
+              MAX status
             </button>
-            {pingedMAX && (
-              <span className="text-[9px] text-sky-400">
-                MAX: &quot;Hi. I&apos;m live in the corner — ask me anything
-                about Pranjal.&quot;
-              </span>
-            )}
           </div>
         </div>
 

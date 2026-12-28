@@ -5,7 +5,7 @@ function ExperienceSection() {
     {
       company: "Revive Software Systems Inc.",
       title: "Software Engineer",
-      period: "Feb 2025 – Present",
+      period: "Feb 2025 – Oct 2026",
       focus:
         "GenAI enterprise platform (NINO360), AI integration, Python/JSON, AWS infrastructure, and DevOps automation.",
       highlights: [
