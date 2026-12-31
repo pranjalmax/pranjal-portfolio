@@ -246,9 +246,9 @@ function App() {
             </span>
             <button
               onClick={() => setIsMaxOpen(true)}
-              className="ml-auto px-2 py-1 rounded-full border border-sky-500/60 text-sky-300 hover:bg-sky-500/10 transition text-[9px]"
+              className="ml-auto shrink-0 px-2 py-1 rounded-full border border-sky-500/60 text-sky-300 hover:bg-sky-500/10 transition text-[9px]"
             >
-              MAX status
+              Chat with MAX
             </button>
           </div>
         </div>

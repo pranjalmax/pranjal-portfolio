@@ -4,7 +4,9 @@
 **Client:** React + TypeScript + Tailwind (GitHub Pages)  
 **API:** Vercel Serverless Function calling Groq (separate repo: `pranjal-chat-api`)
 
-**MAX chat is currently offline.** The portfolio and AI Lab are available to browse. The frontend displays a status panel with a contact link and sends no chat requests. The API documentation below describes the intended integration.
+**Chat with MAX** using the floating button or the MAX card in AI Lab. Ask about Pranjal’s projects, skills or experience. Groq selects topics and the backend returns reviewed public answers. IntentBench’s separate public demo remains a read-only REPLAY.
+
+The browser sends your question and up to 40 recent messages to the portfolio API. Avoid sharing sensitive information. Closing the drawer keeps the conversation in memory until you reload the page.
 
 ---
 
@@ -41,7 +43,7 @@
 Client (React + TS + Tailwind) on GitHub Pages
 ├─ Sections: Hero, AI Lab, Build Stack, Foundations, Experience, About, Playground, Contact
 └─ MAX UI: Floating 3D Orb + chat drawer
-└─ POST /api/chat → Vercel Serverless (Node 18+)
+└─ POST /api/chat → Vercel Serverless (Node 22)
 ├─ CORS allowlist (GitHub Pages origin)
 ├─ Rate limit (token bucket)
 ├─ Input guard (length, spam/URL filter, character whitelist)
@@ -55,7 +57,7 @@ Client (React + TS + Tailwind) on GitHub Pages
 ## Tech stack
 
 - **Frontend:** React, TypeScript, Tailwind CSS, Vite, Framer Motion
-- **Backend:** Vercel Serverless Functions (Node 18+), Groq API  
+- **Backend:** Vercel Serverless Functions (Node 22), Groq API
 - **Deploy:** GitHub Pages (client), Vercel (API)  
 - **Forms:** Formspree (contact submissions)
 
@@ -90,7 +92,7 @@ Response (success):
 CORS allowlist is set to the portfolio’s origin.
 Rate limit: burst 16, refill 8/min per IP.
 Input guard: length cap, URL/spam patterns, character filter.
-Model fallbacks maintain availability when a preferred model is unavailable.
+A model fallback or a structured-output retry can use one extra attempt within the same 10-second deadline.
 
 ## Configuration
 
@@ -98,11 +100,11 @@ Model fallbacks maintain availability when a preferred model is unavailable.
 
 GROQ_API_KEY (required)
 GROQ_MODEL (optional; overrides default fallback order)
-ALLOWED_ORIGIN in code set to the GitHub Pages origin
+Browser requests must come from the allowed GitHub Pages origin.
 
 **Client (this repo)**
 
-Optional: create .env with VITE_MAX_API_URL to point at a custom API base (for local dev or staging).
+Optional: set VITE_MAX_API_URL to the full chat endpoint for a development API that permits your local origin. The production API rejects localhost. Never put a Groq key in the frontend.
 
 ## Local development
 

@@ -109,7 +109,7 @@ const AiLabSection = ({
             onOpenMax();
           }}
         >
-          MAX status
+          Chat with MAX
         </button>
       )}
     </div>
@@ -493,8 +493,8 @@ const AiLabSection = ({
             onClick={() => onToggleAi("max")}
           >
             <div className="flex items-center gap-2 text-[9px] text-emerald-400 uppercase tracking-[0.16em]">
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-amber-400" />
-              Chat offline
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Portfolio assistant
             </div>
 
             <h3 className="text-sm font-semibold text-slate-50">
@@ -509,7 +509,7 @@ const AiLabSection = ({
 
             <p className="text-[10px] text-slate-300 leading-relaxed">
               I built MAX to answer questions about my projects and experience.
-              Chat is currently offline.
+              Try asking how IntentBench checks code against a specification.
             </p>
 
             {expandedAi === "max" && (

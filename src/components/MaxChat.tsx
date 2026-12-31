@@ -1,6 +1,6 @@
 // src/components/MaxChat.tsx
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { MaxMessage } from "../types";
 
@@ -9,22 +9,13 @@ interface MaxChatProps {
   onClose: () => void;
 }
 
-// Keep sending disabled until the separate backend is repaired and tested.
-const CHAT_AVAILABLE = false;
+const CHAT_AVAILABLE = true;
 
 // Configure MAX API endpoint
 const API_URL =
   import.meta.env.VITE_MAX_API_URL ||
   "https://pranjal-chat-api.vercel.app/api/chat";
 
-type ApiResponse = {
-  answer?: string;
-  assistant?: string;
-  error?: string;
-};
-
-// ⬇️ NEW: helper to render long replies as short paragraphs.
-// Splits on blank lines for paragraphs; single newlines become soft breaks.
 function BubbleText({ text }: { text: string }) {
   const parts = text.trim().split(/\n{2,}/); // paragraphs on double+ newline
   return (
@@ -40,13 +31,29 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
   const [messages, setMessages] = useState<MaxMessage[]>([
     {
       from: "max",
-      text:
-        "MAX covers Pranjal's portfolio projects, skills and experience.",
+      text: "MAX covers Pranjal's portfolio projects, skills and experience.",
     },
   ]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement;
+    inputRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+  }, [isOpen, messages, sending, apiError]);
 
   if (!isOpen) return null;
 
@@ -56,20 +63,22 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
 
     const userMessage: MaxMessage = { from: "user", text: trimmed };
 
-    // optimistic
+    inputRef.current?.focus({ preventScroll: true });
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setApiError(null);
     setSending(true);
 
+    let failure = "MAX couldn’t answer just now. Please try again shortly.";
     try {
-      const history = messages.map((m) => ({
+      const history = messages.slice(-40).map((m) => ({
         role: m.from === "user" ? "user" : "assistant",
         content: m.text,
       }));
 
       const res = await fetch(API_URL, {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: {
           "Content-Type": "application/json",
         },
@@ -79,48 +88,40 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
         }),
       });
 
-      const data: ApiResponse = await res.json().catch(
-        () => ({}) as ApiResponse
-      );
-
-      if (!res.ok || data.error) {
-        const msg =
-          data.error ||
-          "MAX had trouble reaching the model. Try again or check the API config.";
-        setApiError(msg);
-        setMessages((prev) => [
-          ...prev,
-          {
-            from: "max",
-            text:
-              "I’m having some trouble talking to my backend right now, but the portfolio is fully browsable above. Check AI Lab, foundations, and contact details directly.",
-          },
-        ]);
-      } else {
-        const answer =
-          data.answer ||
-          "I couldn't parse a response, but you can explore the AI Lab and sections above while this is checked.";
-        setMessages((prev) => [...prev, { from: "max", text: answer }]);
+      if (!res.ok) {
+        if (res.status === 429)
+          failure = "Please wait a moment before sending another question.";
+        if (res.status === 400 || res.status === 413)
+          failure =
+            "Try a shorter question without links or special characters.";
+        throw new Error();
       }
+      const data = await res.json();
+      if (
+        data?.error ||
+        typeof data?.answer !== "string" ||
+        !data.answer.trim()
+      ) {
+        throw new Error();
+      }
+      setMessages((prev) => [...prev, { from: "max", text: data.answer }]);
     } catch {
-      setApiError(
-        "MAX is unavailable. Please use the contact section."
-      );
-      setMessages((prev) => [
-        ...prev,
-        {
-          from: "max",
-          text:
-            "I couldn't reach the chat service.",
-        },
-      ]);
+      // Restore the unsent draft without polluting follow-up context.
+      setMessages(messages);
+      setInput(trimmed);
+      setApiError(failure);
     } finally {
       setSending(false);
     }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (
+      e.key === "Enter" &&
+      !e.shiftKey &&
+      !e.nativeEvent.isComposing &&
+      !e.repeat
+    ) {
       e.preventDefault();
       handleSend();
     }
@@ -128,12 +129,17 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
 
   return (
     <div
+      role="dialog"
+      aria-label="MAX portfolio assistant"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
       className="
-        fixed bottom-20 right-5 z-[60]
-        w-[360px] max-w-[calc(100vw-40px)] sm:w-[400px] lg:w-[430px]   /* bigger width */
-        max-h-[72vh]                          /* taller panel */
+        fixed bottom-24 right-5 z-[60]
+        w-[360px] max-w-[calc(100vw-40px)] sm:w-[400px] lg:w-[430px]
+        max-h-[min(72dvh,calc(100dvh-7rem))]
         rounded-2xl border border-sky-500/40
-        bg-[#020817]/98 backdrop-blur
+        bg-[#020817] backdrop-blur
         shadow-[0_26px_70px_rgba(15,23,42,0.98)]
         flex flex-col
       "
@@ -148,7 +154,7 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
             <div className="text-[12px] font-semibold text-slate-100">
               MAX — Portfolio Copilot
             </div>
-            <div className="text-[10px] text-slate-500">
+            <div className="text-[10px] text-slate-400">
               {CHAT_AVAILABLE ? "Portfolio questions" : "Chat offline"}
             </div>
           </div>
@@ -156,7 +162,7 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
         <button
           aria-label="Close MAX"
           onClick={onClose}
-          className="text-slate-500 hover:text-sky-400 text-[14px] leading-none"
+          className="p-2 text-slate-300 hover:text-sky-400 text-[14px] leading-none"
         >
           ✕
         </button>
@@ -165,17 +171,25 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
       {!CHAT_AVAILABLE ? (
         <p role="status" className="px-4 py-4 text-sm text-slate-200">
           MAX is currently unavailable. You can reach me by{" "}
-          <a href="#contact" onClick={onClose} className="text-sky-300 underline">
+          <a
+            href="#contact"
+            onClick={onClose}
+            className="text-sky-300 underline"
+          >
             email or LinkedIn
-          </a>.
+          </a>
+          .
         </p>
       ) : (
         <>
           {/* Messages */}
           <div
+            ref={logRef}
+            role="log"
+            aria-label="Conversation"
             className="
               px-4 py-3 space-y-1.5
-              overflow-y-auto
+              overflow-y-auto overscroll-contain
               flex-1
               custom-scroll
             "
@@ -183,10 +197,8 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
             {messages.map((m, i) => (
               <div
                 key={i}
-                className={`text-[11px] leading-snug ${
-                  m.from === "user"
-                    ? "text-right"
-                    : "text-left text-sky-100"
+                className={`text-[13px] leading-snug ${
+                  m.from === "user" ? "text-right" : "text-left text-sky-100"
                 }`}
               >
                 <div
@@ -197,23 +209,22 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
                         ? "bg-sky-500/15 text-sky-100 border border-sky-500/40"
                         : "bg-slate-900/80 text-slate-100 border border-slate-700/70"
                     }
-                    max-w-[85%]
+                    max-w-[90%] [overflow-wrap:anywhere]
                   `}
                 >
-                  {/* ⬇️ NEW: paragraph-aware rendering */}
                   <BubbleText text={m.text} />
                 </div>
               </div>
             ))}
 
             {sending && (
-              <div className="text-[9px] text-sky-400 mt-1">
+              <div role="status" className="text-xs text-sky-300 mt-1">
                 MAX is thinking…
               </div>
             )}
 
             {apiError && (
-              <div className="text-[9px] text-amber-400/90 mt-2">
+              <div role="alert" className="text-xs text-amber-300 mt-2">
                 {apiError}
               </div>
             )}
@@ -222,16 +233,23 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
           {/* Input */}
           <div className="px-3 py-3 border-t border-slate-800/80 flex items-center gap-2">
             <input
+              ref={inputRef}
               type="text"
+              maxLength={800}
+              aria-label="Ask MAX"
+              readOnly={sending}
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => {
+                setInput(e.target.value);
+                setApiError(null);
+              }}
               onKeyDown={handleKeyDown}
-              placeholder="Ask which projects match your role…"
+              placeholder="Ask about my projects…"
               className="
-                flex-1 bg-slate-950/20 rounded-lg px-3 py-2
+                min-w-0 flex-1 bg-slate-950/20 rounded-lg px-3 py-2
                 outline-none
-                text-[11px] text-slate-100
-                placeholder:text-slate-600
+                text-base sm:text-sm text-slate-100
+                placeholder:text-slate-400
                 border border-slate-800/60 focus:border-sky-500/70
               "
             />
@@ -239,8 +257,8 @@ export default function MaxChat({ isOpen, onClose }: MaxChatProps) {
               onClick={handleSend}
               disabled={sending || !input.trim()}
               className={`
-                px-3 py-1.5 rounded-lg
-                text-[10px] font-medium
+                px-3 py-2 rounded-lg
+                text-sm font-medium
                 ${
                   sending || !input.trim()
                     ? "bg-slate-700/70 text-slate-500 cursor-not-allowed"

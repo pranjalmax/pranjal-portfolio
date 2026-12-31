@@ -15,7 +15,7 @@ function getVariant(section: SectionId, isMaxOpen: boolean) {
       emoji: "💬",
       ringClass:
         "from-sky-500/90 via-sky-400/40 to-transparent border-sky-400",
-      bubble: "Chat offline",
+      bubble: "MAX",
     };
   }
 
@@ -96,14 +96,13 @@ export default function FloatingMaxButton({
         flex flex-col items-center gap-1
         group
       "
-      aria-label={isMaxOpen ? "Close MAX status" : "MAX status: chat offline"}
+      aria-label={isMaxOpen ? "Close MAX chat" : "Chat with MAX"}
       aria-expanded={isMaxOpen}
     >
       {/* Interaction Hint */}
-      {/* Interaction Hint */}
       {!isMaxOpen && (
         <div className="absolute bottom-full mb-3 px-4 py-2 rounded-2xl bg-slate-900/90 border border-sky-500/50 text-sky-100 text-[11px] font-medium shadow-[0_0_20px_rgba(56,189,248,0.4)] whitespace-nowrap backdrop-blur-md">
-          MAX · Chat offline
+          Chat with MAX
           {/* Arrow */}
           <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-sky-500/50" />
         </div>
